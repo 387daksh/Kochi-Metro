@@ -1,0 +1,16 @@
+{
+  "train_id": "KM012",
+  "decision_date": "2025-06-03T23:07:08.046629",
+  "predicted_category": "standby",
+  "predicted_confidence": 0.5211323711993445,
+  "actual_outcome": {
+    "category_success": 1.0,
+    "punctuality_impact": 0.022327224910397597,
+    "maintenance_accuracy": 0.7655883869834955,
+    "branding_accuracy": 0.7458449281082917,
+    "cost_impact": -0.03057809764754851,
+    "confidence_accuracy": 0.734308755705762
+  },
+  "feedback_timestamp": "2025-06-04T17:07:08.046629",
+  "feedback_source": "supervisor"
+}

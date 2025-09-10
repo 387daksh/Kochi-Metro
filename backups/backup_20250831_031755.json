@@ -1,0 +1,106 @@
+{
+  "system_state": {
+    "last_optimization": null,
+    "last_data_sync": null,
+    "system_health": "healthy",
+    "optimization_history": []
+  },
+  "data": {
+    "fitness_certificates": [],
+    "job_cards": [],
+    "branding_data": [],
+    "mileage_data": [],
+    "cleaning_slots": [],
+    "stabling_bays": [
+      {
+        "id": 1,
+        "bay_id": "SB001",
+        "bay_type": "revenue_ready",
+        "position_x": 100.0,
+        "position_y": 50.0,
+        "distance_to_revenue_line": 10.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 20:56:49"
+      },
+      {
+        "id": 2,
+        "bay_id": "SB002",
+        "bay_type": "maintenance",
+        "position_x": 200.0,
+        "position_y": 100.0,
+        "distance_to_revenue_line": 50.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 20:56:49"
+      },
+      {
+        "id": 3,
+        "bay_id": "SB001",
+        "bay_type": "revenue_ready",
+        "position_x": 100.0,
+        "position_y": 50.0,
+        "distance_to_revenue_line": 10.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 21:24:38"
+      },
+      {
+        "id": 4,
+        "bay_id": "SB002",
+        "bay_type": "maintenance",
+        "position_x": 200.0,
+        "position_y": 100.0,
+        "distance_to_revenue_line": 50.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 21:24:38"
+      },
+      {
+        "id": 5,
+        "bay_id": "SB001",
+        "bay_type": "revenue_ready",
+        "position_x": 100.0,
+        "position_y": 50.0,
+        "distance_to_revenue_line": 10.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 21:27:08"
+      },
+      {
+        "id": 6,
+        "bay_id": "SB002",
+        "bay_type": "maintenance",
+        "position_x": 200.0,
+        "position_y": 100.0,
+        "distance_to_revenue_line": 50.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 21:27:08"
+      },
+      {
+        "id": 7,
+        "bay_id": "SB001",
+        "bay_type": "revenue_ready",
+        "position_x": 100.0,
+        "position_y": 50.0,
+        "distance_to_revenue_line": 10.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 21:39:35"
+      },
+      {
+        "id": 8,
+        "bay_id": "SB002",
+        "bay_type": "maintenance",
+        "position_x": 200.0,
+        "position_y": 100.0,
+        "distance_to_revenue_line": 50.0,
+        "available": 1,
+        "current_train": null,
+        "created_at": "2025-08-30 21:39:35"
+      }
+    ]
+  },
+  "timestamp": "2025-08-31T03:17:55.108890"
+}

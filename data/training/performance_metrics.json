@@ -1,0 +1,12 @@
+{
+  "total_decisions": 2250,
+  "success_rate": 0.7457777777777778,
+  "avg_punctuality_impact": 0.001848773676593084,
+  "avg_cost_impact": -0.0023497811044831873,
+  "category_distribution": {
+    "standby": 1121,
+    "revenue_service": 892,
+    "cleaning": 156,
+    "maintenance": 81
+  }
+}

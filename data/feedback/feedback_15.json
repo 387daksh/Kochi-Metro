@@ -1,0 +1,16 @@
+{
+  "train_id": "KM015",
+  "decision_date": "2025-06-03T23:07:08.046629",
+  "predicted_category": "revenue_service",
+  "predicted_confidence": 0.6297834077294167,
+  "actual_outcome": {
+    "category_success": 0.0,
+    "punctuality_impact": -0.03129367529521672,
+    "maintenance_accuracy": 0.9346240650334877,
+    "branding_accuracy": 1.0,
+    "cost_impact": 0.03913356469714749,
+    "confidence_accuracy": 0.9744826209845261
+  },
+  "feedback_timestamp": "2025-06-04T15:07:08.046629",
+  "feedback_source": "supervisor"
+}

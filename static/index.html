@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kochi Metro AI - Decision Support System</title>
+    <link rel="stylesheet" href="styles.css?v=20250911-08">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-train"></i>
+                    <h1>Kochi Metro AI</h1>
+                    <span class="subtitle">Decision Support System</span>
+                </div>
+                <div class="header-controls">
+                    <div class="system-status">
+                        <span class="status-indicator" id="systemStatus"></span>
+                        <span id="systemStatusText">System Online</span>
+                    </div>
+                    <button class="btn btn-primary" id="optimizeBtn">
+                        <i class="fas fa-magic"></i>
+                        Run Optimization
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-line"></i> System Overview</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalTrains">25</div>
+                            <div class="stat-label">Total Trainsets</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="revenueTrains">20</div>
+                            <div class="stat-label">Revenue Ready</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="maintenanceTrains">3</div>
+                            <div class="stat-label">Maintenance</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="standbyTrains">2</div>
+                            <div class="stat-label">Standby</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Alerts</h3>
+                    <div class="alerts-container" id="alertsContainer">
+                        <!-- Alerts will be populated here -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-upload"></i> Data Upload</h3>
+                    <div class="upload-controls">
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop Excel files here</p>
+                            <p class="upload-hint">or click to browse</p>
+                            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" multiple style="display: none;">
+                        </div>
+                        <div class="upload-progress" id="uploadProgress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span id="progressText">Uploading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cog"></i> Controls</h3>
+                    <div class="controls">
+                        <button class="btn btn-secondary" id="refreshDataBtn">
+                            <i class="fas fa-sync"></i>
+                            Refresh Data
+                        </button>
+                        <button class="btn btn-secondary" id="exportDataBtn">
+                            <i class="fas fa-download"></i>
+                            Export Results
+                        </button>
+                        <button class="btn btn-secondary" id="settingsBtn">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Dashboard -->
+            <div class="dashboard">
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="depot-schematic">
+                        <i class="fas fa-map"></i>
+                        2D Depot Schematic
+                    </button>
+                    <button class="tab-btn" data-tab="what-if">
+                        <i class="fas fa-question-circle"></i>
+                        What-If Planner
+                    </button>
+                    <button class="tab-btn" data-tab="timeline">
+                        <i class="fas fa-calendar-alt"></i>
+                        Fitness Timeline
+                    </button>
+                    <button class="tab-btn" data-tab="analytics">
+                        <i class="fas fa-chart-bar"></i>
+                        Analytics
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- 2D Depot Schematic Tab -->
+                    <div class="tab-panel active" id="depot-schematic">
+                        <div class="depot-container">
+                            <div class="depot-header">
+                                <h2>2D Depot Schematic - Digital Twin</h2>
+                                <div class="depot-controls">
+                                    <button class="btn btn-sm" id="animateBtn">
+                                        <i class="fas fa-play"></i>
+                                        Animate Optimization
+                                    </button>
+                                    <button class="btn btn-sm" id="resetBtn">
+                                        <i class="fas fa-undo"></i>
+                                        Reset View
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="depot-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color service-ready"></div>
+                                    <span>Service Ready</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color standby"></div>
+                                    <span>Standby</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color maintenance"></div>
+                                    <span>Maintenance</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color cleaning"></div>
+                                    <span>Cleaning</span>
+                                </div>
+                            </div>
+
+                            <div class="depot-schematic" id="depotSchematic">
+                                <!-- Depot layout will be rendered here -->
+                            </div>
+
+                            <div class="depot-info">
+                                <div class="info-panel">
+                                    <h4>Selected Train Information</h4>
+                                    <div id="trainInfo">
+                                        <p>Click on a train icon to view details</p>
+                                    </div>
+                                </div>
+                                <div class="info-panel">
+                                    <h4>Optimization Summary</h4>
+                                    <div id="optimizationSummary">
+                                        <p>Run optimization to see results</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What-If Planner Tab -->
+                    <div class="tab-panel" id="what-if">
+                        <div class="what-if-container">
+                            <div class="what-if-header">
+                                <h2>What-If Scenario Planner</h2>
+                                <p>Drag trains to different positions and see the impact on operations</p>
+                            </div>
+                            
+                            <div class="what-if-content">
+                                <div class="scenario-controls">
+                                    <div class="control-group">
+                                        <label>Scenario Name:</label>
+                                        <input type="text" id="scenarioName" placeholder="Enter scenario name">
+                                    </div>
+                                    <div class="control-group">
+                                        <label>Changes:</label>
+                                        <div class="changes-list" id="changesList">
+                                            <p class="no-changes">No changes made yet</p>
+                                        </div>
+                                    </div>
+                                    <div class="control-actions">
+                                        <button class="btn btn-primary" id="runScenarioBtn">
+                                            <i class="fas fa-play"></i>
+                                            Run Scenario
+                                        </button>
+                                        <button class="btn btn-secondary" id="clearScenarioBtn">
+                                            <i class="fas fa-trash"></i>
+                                            Clear Changes
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="scenario-results" id="scenarioResults">
+                                    <h3>Scenario Results</h3>
+                                    <div class="results-content">
+                                        <p>Run a scenario to see the impact analysis</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline View Tab -->
+                    <div class="tab-panel" id="timeline">
+                        <div class="timeline-container">
+                            <div class="timeline-header">
+                                <h2>Fitness Certificate Timeline</h2>
+                                <div class="timeline-controls">
+                                    <div class="control-group">
+                                        <label>View Period:</label>
+                                        <select id="timelinePeriod">
+                                            <option value="7">Next 7 days</option>
+                                            <option value="30" selected>Next 30 days</option>
+                                            <option value="90">Next 90 days</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label>Certificate Type:</label>
+                                        <select id="certificateType">
+                                            <option value="all">All Certificates</option>
+                                            <option value="rolling_stock">Rolling Stock</option>
+                                            <option value="signalling">Signalling & Telecom</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-chart">
+                                <canvas id="timelineChart"></canvas>
+                            </div>
+
+                            <div class="timeline-details">
+                                <h3>Certificate Details</h3>
+                                <div class="certificate-list" id="certificateList">
+                                    <!-- Certificate details will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div class="tab-panel" id="analytics">
+                        <div class="analytics-container">
+                            <div class="analytics-header">
+                                <h2>System Analytics</h2>
+                            </div>
+                            
+                            <div class="analytics-grid">
+                                <div class="analytics-card">
+                                    <h3>Optimization Performance</h3>
+                                    <canvas id="performanceChart"></canvas>
+                                </div>
+                                <div class="analytics-card">
+                                    <h3>Cost Impact Analysis</h3>
+                                    <canvas id="costChart"></canvas>
+                                </div>
+                                <div class="analytics-card">
+                                    <h3>Fleet Utilization</h3>
+                                    <canvas id="utilizationChart"></canvas>
+                                </div>
+                                <div class="analytics-card">
+                                    <h3>Maintenance Trends</h3>
+                                    <canvas id="maintenanceChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="conflictModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Conflict Detected</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="conflict-details" id="conflictDetails">
+                    <!-- Conflict details will be populated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelChangeBtn">Cancel</button>
+                <button class="btn btn-danger" id="proceedChangeBtn">Proceed Anyway</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>System Settings</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-content">
+                    <div class="setting-group">
+                        <label>Optimization Weights:</label>
+                        <div class="weight-controls">
+                            <div class="weight-item">
+                                <label>Service Readiness:</label>
+                                <input type="range" id="serviceWeight" min="0" max="1" step="0.1" value="0.35">
+                                <span id="serviceWeightValue">0.35</span>
+                            </div>
+                            <div class="weight-item">
+                                <label>Reliability:</label>
+                                <input type="range" id="reliabilityWeight" min="0" max="1" step="0.1" value="0.25">
+                                <span id="reliabilityWeightValue">0.25</span>
+                            </div>
+                            <div class="weight-item">
+                                <label>Cost Efficiency:</label>
+                                <input type="range" id="costWeight" min="0" max="1" step="0.1" value="0.20">
+                                <span id="costWeightValue">0.20</span>
+                            </div>
+                            <div class="weight-item">
+                                <label>Branding:</label>
+                                <input type="range" id="brandingWeight" min="0" max="1" step="0.1" value="0.20">
+                                <span id="brandingWeightValue">0.20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing optimization...</p>
+        </div>
+    </div>
+
+    <script src="app.js?v=20250911-08"></script>
+</body>
+</html>

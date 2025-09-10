@@ -1,0 +1,16 @@
+{
+  "train_id": "KM004",
+  "decision_date": "2025-06-03T23:07:08.046629",
+  "predicted_category": "maintenance",
+  "predicted_confidence": 0.9229440383165908,
+  "actual_outcome": {
+    "category_success": 0.0,
+    "punctuality_impact": -0.0488570635751423,
+    "maintenance_accuracy": 0.9637784493319173,
+    "branding_accuracy": 0.7544977084593529,
+    "cost_impact": 0.055813717126968136,
+    "confidence_accuracy": 0.802680689475247
+  },
+  "feedback_timestamp": "2025-06-04T15:07:08.046629",
+  "feedback_source": "operator"
+}
