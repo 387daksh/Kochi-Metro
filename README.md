@@ -463,6 +463,31 @@ For support and questions:
 - 📋 Energy optimization
 - 📋 Passenger experience optimization
 
+## 🏗️ Architecture
+
+The application follows a layered architecture where the Flutter frontend communicates with backend services to fetch metro-related information.
+
+```mermaid
+graph TD
+    A[👤 User] --> B[📱 Flutter Mobile App]
+
+    B --> C[🖥️ UI Layer]
+    C --> D[⚙️ Business Logic]
+    D --> E[📡 API / Service Layer]
+
+    E --> F[(Metro Database)]
+    E --> G[🌐 Google Maps API]
+    E --> H[☁️ Firebase]
+
+    F --> E
+    G --> E
+    H --> E
+
+    E --> D
+    D --> C
+    C --> B
+```
+
 ---
 
 **Kochi Metro AI Decision Support System** - Transforming metro operations through intelligent automation.
