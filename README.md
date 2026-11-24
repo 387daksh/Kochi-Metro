@@ -1,6 +1,14 @@
 # Kochi Metro AI Decision Support System
 
-An AI-driven decision support platform for Kochi Metro's train induction planning, designed to optimize the nightly decision-making process for 25 four-car trainsets.
+Every night, Kochi Metro has to decide which of its 25 four-car trainsets go into service, which stay on standby and which go to maintenance. That call is made by hand from fitness certificates, job cards, mileage, branding contracts and depot layout. This system turns it into a ranked, explainable induction list.
+
+`Python` `FastAPI` `scikit-learn` `IBM Maximo data` `IoT sensor feeds`
+
+**What it does**
+- Pulls in Maximo job cards, certificate windows, mileage and sensor data, and validates it
+- Optimises across six constraints at once (fitness, job cards, branding hours, mileage balancing, cleaning slots, stabling geometry)
+- Outputs a ranked induction list with the reason behind each decision, plus what-if simulation
+- Learns from operator feedback on past decisions
 
 ## Overview
 
